@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rendez-vous ce dimanche !</title>
+<style>
+:root{
+  --ink:#1e1b2e;
+  --muted:#635c75;
+  --purple:#5e35b1;
+  --purple-dark:#4527a0;
+  --purple-soft:#f3effb;
+  --mint:#0d8a6a;
+  --mint-soft:#e6f6f1;
+  --paper:#f6f5fa;
+  --card:#ffffff;
+  --border:#e4dff0;
+  --amber:#b45309;
+  --amber-soft:#fef3c7;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font:16px/1.55 'Inter',system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+main{max-width:960px;margin:auto;padding:24px 16px 48px}
+header{
+  background:linear-gradient(135deg,#2a1b54 0%,#5e35b1 60%,#7e57c2 100%);
+  color:white;
+  padding:clamp(24px,5vw,44px);
+  border-radius:24px;
+  box-shadow:0 12px 32px rgba(42,27,84,.18);
+  position:relative;
+  overflow:hidden;
+}
+header::after{
+  content:'☀️';
+  position:absolute;
+  right:-10px;
+  top:-15px;
+  font-size:130px;
+  opacity:.12;
+  pointer-events:none;
+}
+.badge-top{
+  display:inline-block;
+  background:rgba(255,255,255,.16);
+  backdrop-filter:blur(4px);
+  padding:5px 12px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1.5px;
+}
+h1{font-size:clamp(30px,5.5vw,52px);line-height:1.08;margin:14px 0 10px;letter-spacing:-.02em}
+header p{margin:0 0 18px;opacity:.92;max-width:540px;font-size:17px}
+.meta-pills{display:flex;gap:10px;flex-wrap:wrap}
+.meta-pills span{
+  background:rgba(255,255,255,.14);
+  padding:6px 12px;
+  border-radius:10px;
+  font-size:13px;
+  font-weight:600;
+}
+h2{font-size:25px;margin:4px 0 8px;letter-spacing:-.01em}
+h3{margin:24px 0 10px;font-size:18px}
+button,input,textarea,select{font:inherit}
+button{
+  border:0;
+  border-radius:12px;
+  padding:11px 18px;
+  background:var(--purple);
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  transition:transform .1s,background .15s,box-shadow .15s;
+}
+button:hover:not(:disabled){background:var(--purple-dark);transform:translateY(-1px)}
+button:active:not(:disabled){transform:translateY(0)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.secondary{background:var(--purple-soft);color:var(--purple-dark)}
+button.secondary:hover:not(:disabled){background:#e6def8}
+button.mint{background:var(--mint)}
+button.mint:hover:not(:disabled){background:#096c53}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+  outline:3px solid #9575cd;
+  outline-offset:2px;
+}
+input:not([type=checkbox]),textarea,select{
+  border:1.5px solid var(--border);
+  background:#fcfbfe;
+  border-radius:11px;
+  padding:11px 13px;
+  width:100%;
+  color:var(--ink);
+  transition:border-color .15s,background .15s;
+}
+input:not([type=checkbox]):focus,textarea:focus,select:focus{
+  border-color:var(--purple);
+  background:white;
+}
+textarea{min-height:78px;resize:vertical}
+label{display:block;margin:14px 0 6px;font-weight:600;font-size:14.5px}
+section{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:clamp(18px,4vw,32px);
+  margin:18px 0;
+  box-shadow:0 4px 20px rgba(30,27,46,.04);
+}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row>*{min-width:0}
+.grow{flex:1}
+.small{font-size:13.5px;color:var(--muted)}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:1.6px;color:var(--purple);text-transform:uppercase}
+.track{height:10px;background:#e5def3;border-radius:20px;overflow:hidden;margin:8px 0 18px}
+.track div{height:100%;background:linear-gradient(90deg,#10b981,#0d8a6a);transition:width .35s cubic-bezier(.4,0,.2,1)}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 8px}
+nav button{font-size:14.5px;padding:13px 8px;border-radius:14px}
+nav button.active{background:var(--purple);color:white;box-shadow:0 4px 12px rgba(94,53,177,.25)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:12px 0}
+.tiles button{
+  background:var(--purple-soft);
+  color:var(--purple-dark);
+  text-align:left;
+  padding:14px;
+  border:2px solid transparent;
+}
+.tiles button.selected{border-color:var(--purple);background:white;box-shadow:0 4px 12px rgba(94,53,177,.12)}
+.emoji{font-size:28px;display:block;margin-bottom:4px}
+.chat-wrap{border:1px solid var(--border);border-radius:16px;overflow:hidden;margin:12px 0}
+.chathead{
+  background:#115e59;
+  color:white;
+  padding:13px 16px;
+  font-weight:600;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.chat{
+  background:#f0f4f2;
+  padding:16px;
+  min-height:170px;
+  max-height:420px;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.bubble{
+  background:white;
+  border-radius:4px 16px 16px 16px;
+  padding:11px 14px;
+  max-width:82%;
+  align-self:flex-start;
+  box-shadow:0 1px 3px rgba(0,0,0,.06);
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+}
+.mine{
+  background:#dcfce7;
+  align-self:flex-end;
+  border-radius:16px 4px 16px 16px;
+}
+.person{display:block;color:var(--purple-dark);font-size:12px;font-weight:700;margin-bottom:2px}
+.mine .person{color:#065f46}
+.option{
+  display:block;
+  width:100%;
+  text-align:left;
+  background:var(--purple-soft);
+  color:var(--purple-dark);
+  margin:8px 0;
+  border:1.5px solid transparent;
+}
+.option:hover:not(:disabled){border-color:#b39ddb}
+.good{background:#d1fae5!important;color:#065f46!important;border-color:#34d399!important}
+.bad{background:#fee2e2!important;color:#991b1b!important;border-color:#f87171!important}
+.feedback{min-height:24px;color:var(--mint);font-weight:600;font-size:14.5px;margin:8px 0}
+.hint{background:var(--purple-soft);padding:13px 16px;border-radius:12px;font-weight:500;color:var(--purple-dark)}
+.expressions{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:16px 0}
+.expressions>div{background:#f3effb;padding:14px;border-radius:14px;font-size:14.5px}
+.expressions>div:nth-child(2){background:#e6f6f1}
+.expressions>div:nth-child(3){background:#fef3c7}
+.expressions p{margin:6px 0 0}
+.check{
+  padding:11px 12px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  margin:6px 0;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  cursor:pointer;
+  font-weight:500;
+}
+.check:hover{background:#faf8fd}
+.check input{width:19px;height:19px;accent-color:var(--mint);margin:0}
+.toolbar{margin:16px 0 6px}
+.pill{background:var(--mint-soft);color:var(--mint);padding:5px 12px;border-radius:20px;font-size:13px;font-weight:700}
+.status-bar{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:11px 14px;
+  border-radius:12px;
+  background:#f8f7fc;
+  border:1px solid var(--border);
+  margin:12px 0;
+  font-size:14.5px;
+  font-weight:500;
+}
+.dot{width:10px;height:10px;border-radius:50%;background:#9ca3af;flex-shrink:0}
+.dot.online{background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.2)}
+.dot.warn{background:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.2)}
+.code-box{
+  background:var(--purple-soft);
+  border:1.5px dashed var(--purple);
+  border-radius:14px;
+  padding:14px 16px;
+  margin:12px 0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.code-val{font-family:ui-monospace,SFMono-Regular,monospace;font-size:22px;font-weight:800;letter-spacing:3px;color:var(--purple-dark)}
+.member-chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.member-chip{background:#ede9fe;color:var(--purple-dark);padding:4px 11px;border-radius:20px;font-size:13px;font-weight:600}
+details{margin:10px 0}
+summary{cursor:pointer;color:var(--purple-dark);font-weight:600;font-size:14.5px}
+dialog{border:0;border-radius:20px;max-width:min(92vw,520px);padding:26px;color:var(--ink);box-shadow:0 20px 40px rgba(0,0,0,.2)}
+dialog::backdrop{background:rgba(20,16,38,.55);backdrop-filter:blur(2px)}
+.lex-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin:16px 0;font-size:15px}
+.lex-grid div:nth-child(odd){font-weight:700;color:var(--purple-dark)}
+[hidden]{display:none!important}
+#notice{background:var(--amber-soft);color:#78350f;padding:13px 16px;border-radius:12px;font-size:14px;line-height:1.45}
+.program-card{background:#f8f7fc;border:1.5px solid var(--border);border-radius:16px;padding:18px;margin-top:12px}
+.intro-card{
+  background:var(--card);
+  border:1.5px solid var(--border);
+  border-radius:20px;
+  padding:18px 22px;
+  margin:18px 0 8px;
+  box-shadow:0 4px 18px rgba(30,27,46,.04);
+}
+.intro-card summary{
+  font-size:16px;
+  font-weight:700;
+  color:var(--purple-dark);
+  list-style:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.intro-card summary::-webkit-details-marker{display:none}
+.intro-card summary::after{content:'▾';font-size:18px;transition:transform .2s}
+.intro-card[open] summary::after{transform:rotate(180deg)}
+.intro-body{margin-top:14px;padding-top:14px;border-top:1px solid var(--border);font-size:14.5px}
+.intro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:12px}
+.intro-box{background:var(--paper);padding:14px 16px;border-radius:14px;border:1px solid var(--border)}
+.intro-box h4{margin:0 0 8px;font-size:14.5px;color:var(--purple-dark)}
+.intro-box ul{margin:0;padding-left:18px}
+.intro-box li{margin-bottom:6px}
+#printout{display:none}
+@media print{
+  body{background:white}
+  main{max-width:none;padding:0}
+  main>*{display:none!important}
+  #printout{display:block!important;white-space:pre-wrap;color:black;font:11.5pt/1.5 system-ui}
+}
+@media(max-width:520px){
+  main{padding:12px}
+  nav button{font-size:12.5px;padding:11px 4px}
+  .row button{flex-grow:1}
+  .bubble{max-width:92%}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="badge-top">ATELIER DE FRANÇAIS · A2</div>
+    <h1>Rendez-vous<br>ce dimanche !</h1>
+    <p>Un dimanche. Des amis. À vous de créer le programme parfait.</p>
+    <div class="meta-pills">
+      <span>💬 Interaction écrite</span>
+      <span>🎯 3 missions</span>
+      <span>👥 2–7 élèves</span>
+    </div>
+  </header>
+
+  <details class="intro-card" open>
+    <summary>📌 Guide du projet · Comment ça marche ? (Lire avant de commencer)</summary>
+    <div class="intro-body">
+      <p style="margin:0 0 12px"><strong>🎯 Objectif final :</strong> Organiser ensemble la sortie parfaite pour ce dimanche en mélangeant le français standard et le langage des jeunes. Le projet se déroule en <strong>deux temps</strong> : d’abord un travail <strong>individuel</strong>, puis une mise en commun <strong>en équipe de 7 élèves</strong> pour valider un programme final et exporter le bilan en PDF.</p>
+      <div class="intro-grid">
+        <div class="intro-box">
+          <h4>Phase 1 · Travail individuel</h4>
+          <ul>
+            <li><strong>01 · Comprendre :</strong> Lis seul(e) la conversation de « La team du dimanche » et réponds aux 5 questions pour repérer le vocabulaire et les expressions familières.</li>
+            <li><strong>02 · S’entraîner :</strong> Prépare individuellement tes arguments (proposer, refuser poliment et négocier) pour débloquer le salon de groupe.</li>
+          </ul>
+        </div>
+        <div class="intro-box">
+          <h4>Phase 2 · En équipe (7 élèves · Mission 03)</h4>
+          <ul>
+            <li><strong>👑 1 Chef(fe) de groupe (Hôte) :</strong> Crée le salon, partage le code aux 6 autres membres, garde sa page ouverte jusqu’à la fin et publie le programme final.</li>
+            <li><strong>🚀 2 « Moteurs » :</strong> Lancent les propositions d’activités motivantes (<em>« Ça vous chauffe de… ? »</em>) et relancent la discussion.</li>
+            <li><strong>🛑 2 « Difficiles » :</strong> Ont des contraintes horaires ou la flemme (<em>« J’ai la flemme… »</em>, <em>« Je ne peux pas avant… »</em>) pour obliger à négocier.</li>
+            <li><strong>🤝 2 « Médiateurs » :</strong> Trouvent des compromis (heure, lieu, deuxième activité) et vérifient que chacun confirme l’accord final.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <div class="row toolbar">
+    <span class="grow" id="progressText" style="font-weight:700">Ton parcours · 0 %</span>
+    <button class="secondary" id="lex">📖 Lexique FR–CA</button>
+    <button class="secondary" id="full">⛶ Plein écran</button>
+    <button class="secondary" id="reset">↺ Recommencer</button>
+  </div>
+  <div class="track" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div id="bar" style="width:0%"></div>
+  </div>
+
+  <nav id="nav">
+    <button data-tab="0">01 · Comprendre</button>
+    <button data-tab="1">02 · S’entraîner</button>
+    <button data-tab="2">03 · Collaborer</button>
+  </nav>
+  <p class="small" id="saveStatus" role="status">Les réponses individuelles sont sauvegardées sur cet appareil.</p>
+
+  <!-- MISSION 1 -->
+  <section data-page="0">
+    <div class="eyebrow">MISSION 01 · COMPRÉHENSION</div>
+    <h2>Un dimanche entre amis</h2>
+    <p>Lis la conversation du groupe, puis réponds aux cinq questions.</p>
+    <div class="chat-wrap">
+      <div class="chathead"><span>🌻 La team du dimanche</span><span style="font-size:13px;opacity:.85">Léa, Hugo, Inès, Noah</span></div>
+      <div class="chat">
+        <div class="bubble"><span class="person">Léa</span>Yo la team ! Ça vous chauffe un ciné ce dimanche ? 🍿</div>
+        <div class="bubble mine"><span class="person">Hugo</span>Carrément ! Mais perso je suis dispo qu’après 14 h, j’ai un truc relou le matin.</div>
+        <div class="bubble"><span class="person">Noah</span>Ouf, pareil ! J’ai la flemme de me lever tôt dimanche 😂</div>
+        <div class="bubble"><span class="person">Inès</span>Et si on se posait pour un goûter avant ? Y a un café trop stylé près de la gare ! 🥞</div>
+        <div class="bubble"><span class="person">Léa</span>Grave bonne idée ! On dit 15 h devant la gare alors ?</div>
+        <div class="bubble mine"><span class="person">Hugo</span>C’est carré ! À dimanche les potes !</div>
+        <div class="bubble"><span class="person">Noah</span>Nickel, j’ramène des bonbons en plus 🍬</div>
+        <div class="bubble"><span class="person">Inès</span>Trop fort Noah ! À dimanche !</div>
+      </div>
+    </div>
+    <div id="quiz"></div>
+    <button id="next1" style="margin-top:12px">Valider et continuer →</button>
+  </section>
+
+  <!-- MISSION 2 -->
+  <section data-page="1" hidden>
+    <div class="eyebrow">MISSION 02 · PRÉPARATION</div>
+    <h2>À toi de jouer !</h2>
+    <p>Choisis une activité et construis une proposition.</p>
+    <div class="tiles" id="tiles"></div>
+    <label for="expression">Expression</label>
+    <select id="expression">
+      <option>Ça vous dit de… ? [Courant]</option>
+      <option>Ça vous chauffe de… ? [Familier]</option>
+      <option>On pourrait… [Courant]</option>
+      <option>Et si on… ? [Courant / Ado]</option>
+      <option>Je propose de… [Courant]</option>
+    </select>
+    <p class="hint" id="model"></p>
+    <div class="expressions">
+      <div>
+        <b>💡 Proposer</b>
+        <p><span class="small">[Standard]</span> Ça vous dit de… ? · On pourrait…<br>
+        <span class="small">[Familier / Ado]</span> Ça vous chauffe de… ? · Et si on se posait…</p>
+      </div>
+      <div>
+        <b>👍 Réagir / Accepter</b>
+        <p><span class="small">[Standard]</span> Bonne idée ! · Je suis partant(e) !<br>
+        <span class="small">[Familier / Ado]</span> Carrément ! · C’est carré ! · Trop stylé ! · Nickel !</p>
+      </div>
+      <div>
+        <b>🙋 Refuser / Négocier</b>
+        <p><span class="small">[Standard]</span> Je ne peux pas avant… · Je préfère…<br>
+        <span class="small">[Familier / Ado]</span> J’ai un truc relou… · J’ai la flemme de… · On se pose plutôt…</p>
+      </div>
+    </div>
+    <label>1. Fais une proposition (courante ou familière).<textarea data-key="proposal" placeholder="Ça vous chauffe de… ? / Ça vous dit de… ?"></textarea></label>
+    <label>2. Refuse poliment ou à la façon ado et explique pourquoi.<textarea data-key="refusal" placeholder="Désolé(e), mais… / Perso je ne peux pas, j’ai un truc relou…"></textarea></label>
+    <label>3. Propose une autre heure et un lieu.<textarea data-key="alternative" placeholder="On pourrait se retrouver… / Et si on se posait…"></textarea></label>
+    <div id="prepFeedback" class="feedback" role="status"></div>
+    <button id="next2">Valider et débloquer la mission 03 →</button>
+  </section>
+
+  <!-- MISSION 3 -->
+  <section data-page="2" hidden>
+    <div class="eyebrow">MISSION 03 · EN ÉQUIPE (JUSQU’À 7 ÉLÈVES)</div>
+    <h2>Le dimanche parfait</h2>
+    <p>Discutez en français. Trouvez un accord et confirmez-le ensemble.</p>
+    <div id="notice">
+      <strong>Consignes :</strong> Utilisez uniquement des pseudonymes. La personne qui crée le groupe doit garder cette page ouverte jusqu’à la fin. Exportez votre travail en PDF avant de quitter.
+    </div>
+
+    <div id="joinbox" style="margin-top:14px">
+      <label>Ton pseudonyme<input id="alias" maxlength="24" placeholder="Ex. Camille / Élève 4"></label>
+      <label>Code du groupe (si tu rejoins un groupe existant)<input id="room" maxlength="10" placeholder="Ex. A7K9P2" style="text-transform:uppercase"></label>
+      <div class="row" style="margin-top:12px">
+        <button id="create">Créer un groupe</button>
+        <button id="join" class="secondary">Rejoindre avec le code</button>
+        <button id="demo" class="secondary">Essayer en solo (démo)</button>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <span class="dot" id="statusDot"></span>
+      <span id="status" role="status">Non connecté.</span>
+    </div>
+
+    <div id="codeBox" class="code-box" hidden>
+      <div>
+        <div class="small" style="font-weight:700;color:var(--purple-dark)">CODE DU GROUPE</div>
+        <div class="code-val" id="codeout"></div>
+      </div>
+      <div class="row">
+        <button id="copycode" class="secondary">Copier le code</button>
+        <button id="copylink">Copier le lien direct</button>
+      </div>
+    </div>
+
+    <div id="members" class="member-chips"></div>
+
+    <div class="chat-wrap">
+      <div class="chathead">
+        <span>💬 Notre dimanche</span>
+        <span class="pill" id="count" style="background:rgba(255,255,255,.2);color:white">0 message</span>
+      </div>
+      <div id="messages" class="chat" role="log" aria-live="polite"></div>
+    </div>
+
+    <form id="sendform">
+      <label>Ton message<textarea id="message" maxlength="600" placeholder="Yo la team ! Ça vous chauffe de… / Coucou ! Ça vous dit de…" required></textarea></label>
+      <button id="send" disabled>Envoyer le message →</button>
+    </form>
+
+    <details>
+      <summary>💡 Besoin d’aide ? Expressions utiles (Courant &amp; Langage ado)</summary>
+      <div class="hint" style="margin-top:8px">
+        <p style="margin:0 0 8px"><strong>🗣️ Registre courant :</strong> Ça vous dit d’aller… ? · Je préfère… parce que… · Je ne peux pas avant… · Et si on… ? · On se retrouve où ? · D’accord, c’est décidé !</p>
+        <p style="margin:0"><strong>🔥 Langage familier &amp; verlan entre ados :</strong> Yo la team ! · Ça vous chauffe… ? · Carrément ! · J’ai la flemme de… · C’est trop relou mais… · On se pose où ? · C’est carré ! · À dimanche les potes !</p>
+      </div>
+    </details>
+
+    <h3>Tes objectifs personnels</h3>
+    <p class="small">Coche les objectifs que tu as réellement réalisés dans la conversation.</p>
+    <div id="goals"></div>
+
+    <div class="program-card">
+      <h3 style="margin-top:0">📅 Notre programme final</h3>
+      <p class="small">Proposez un programme commun. Toute modification annule les confirmations précédentes.</p>
+      <label>Activité principale<input id="activity" maxlength="160" placeholder="Ex. Aller au cinéma puis manger une crêpe"></label>
+      <div class="row">
+        <div class="grow"><label>Heure<input id="hour" type="time"></label></div>
+        <div class="grow"><label>Lieu de rendez-vous<input id="place" maxlength="160" placeholder="Ex. Devant la gare"></label></div>
+      </div>
+      <label>Activité supplémentaire (facultative)<input id="extra" maxlength="160" placeholder="Ex. Se promener au parc"></label>
+      <div class="row" style="margin-top:14px">
+        <button id="publish" class="secondary" disabled>Partager le programme</button>
+        <button id="confirm" class="mint" disabled>Confirmer le programme partagé ✓</button>
+      </div>
+      <p id="shared" role="status" style="font-weight:600;margin:12px 0 4px"></p>
+      <p id="confirmations" class="small" style="margin:0"></p>
+    </div>
+
+    <h3>Mon bilan personnel</h3>
+    <div id="bilan"></div>
+    <p id="finalFeedback" class="feedback" role="status"></p>
+    <button id="finish" disabled>Terminer la mission</button>
+  </section>
+
+  <div class="row toolbar">
+    <button id="print" class="secondary">🖨️ Exporter / imprimer en PDF</button>
+    <button id="save" class="secondary">💾 Sauvegarder mon travail</button>
+  </div>
+  <p class="small">FLE A2 · Capacité maximale : 7 participants par groupe. Le PDF utilise la fonction d’impression du navigateur.</p>
+  <div id="printout"></div>
+</main>
+
+<dialog id="dictionary">
+  <h2 style="margin-top:0">Lexique FR–CA</h2>
+  <p class="small" style="margin:0 0 8px;font-weight:700;color:var(--mint);text-transform:uppercase;letter-spacing:1px">🗣️ Registre courant</p>
+  <div class="lex-grid" style="margin-top:6px">
+    <div>Ça vous dit… ?</div><div>Us ve de gust…?</div>
+    <div>On pourrait…</div><div>Podríem…</div>
+    <div>Un goûter</div><div>Un berenar</div>
+    <div>Être libre / dispo</div><div>Estar lliure</div>
+    <div>Avant / après</div><div>Abans / després</div>
+    <div>Se retrouver</div><div>Trobar-se</div>
+    <div>Devant la gare</div><div>Davant de l’estació</div>
+    <div>Je suis partant(e)</div><div>M’hi apunto</div>
+    <div>Parce que</div><div>Perquè</div>
+    <div>D’accord</div><div>D’acord</div>
+  </div>
+  <hr style="border:0;border-top:1px solid var(--border);margin:16px 0">
+  <p class="small" style="margin:0 0 8px;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:1px">🔥 Langage familier &amp; verlan (Ados)</p>
+  <div class="lex-grid" style="margin-top:6px">
+    <div>Ça vous chauffe ?</div><div>Us ve de gust? / Us anima?</div>
+    <div>Carrément !</div><div>I tant! / Totalment!</div>
+    <div>Relou <span class="small">(verlan de lourd)</span></div><div>Pesat / rotllo / pal</div>
+    <div>Avoir la flemme</div><div>Fer mandra / no tenir ganes</div>
+    <div>Se poser</div><div>Quedar / anar a prendre alguna cosa tranquil·lament</div>
+    <div>Stylé(e)</div><div>Xulo / guai / amb estil</div>
+    <div>C’est carré</div><div>Fet / perfecte / tracte fet</div>
+    <div>Un pote / une pote</div><div>Un col·lega / un amic</div>
+    <div>Perso <span class="small">(personnellement)</span></div><div>Personalment / jo per part meva</div>
+    <div>Ouf <span class="small">(verlan de fou)</span></div><div>Brutal / buf / increïble</div>
+  </div>
+  <button id="closelex">Fermer</button>
+</dialog>
+
+<dialog id="confirmModal">
+  <h3 style="margin-top:0" id="confirmModalTitle">Confirmation</h3>
+  <p id="confirmModalText"></p>
+  <div class="row" style="justify-content:flex-end;margin-top:18px">
+    <button id="confirmModalCancel" class="secondary">Annuler</button>
+    <button id="confirmModalOk">Confirmer</button>
+  </div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const KEY = 'rdv-premium-v5';
+const MAX_GUESTS = 6; // 1 hôte + 6 invités = 7 élèves au total
+
+let state = {solved:[], fields:{}, goals:[], bilan:{}, selected:0, expression:0, prep:false, finished:false};
+try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {}
+state.finished = false;
+
+let page = 0, mode = '', peer, host = false;
+let uid = (globalThis.crypto?.randomUUID?.() || Math.random().toString(36).slice(2));
+let alias = '', code = '', links = new Map(), ready = false;
+let group = {people:{}, messages:[], program:null, confirmed:[]};
+let draftDirty = false;
+let lastProgramJson = 'null';
+
+const questions = [
+  ['Quelle activité propose Léa avec l’expression « Ça vous chauffe un ciné » ?', ['Aller au cinéma','Faire du sport','Écouter un concert'], 0, '« Ça vous chauffe ? » signifie « Ça vous dit ? » et « un ciné » est l’abréviation de cinéma.', 'Regarde l’emoji 🍿 et le lexique FR–CA.'],
+  ['Pourquoi Hugo n’est-il disponible qu’après 14 h ?', ['Il a un truc relou le matin','Il travaille au café','Il prend le train à la gare'], 0, 'Hugo dit : « j’ai un truc relou le matin » (quelque chose d’ennuyeux ou contraignant).', 'Relis le premier message de Hugo.'],
+  ['Que signifie l’expression de Noah « J’ai la flemme de me lever tôt » ?', ['Il a très envie de sortir tôt','Il n’a pas envie / il a la paresse de se lever tôt','Il est malade le dimanche'], 1, '« Avoir la flemme » veut dire ne pas avoir l’énergie ou l’envie de faire quelque chose.', 'Consulte la section « Langage familier & verlan » du lexique.'],
+  ['Que propose Inès avant le cinéma ?', ['De se poser dans un café stylé pour un goûter','D’aller acheter des bonbons','De faire une promenade au parc'], 0, 'Inès propose : « Et si on se posait pour un goûter avant ? Y a un café trop stylé près de la gare ! »', 'Un goûter = un berenar.'],
+  ['Quand Hugo répond « C’est carré ! », qu’est-ce que cela veut dire ?', ['Il refuse la proposition','Il est totalement d’accord, c’est décidé','Il veut changer de lieu'], 1, '« C’est carré ! » signifie que tout est parfait, clair et validé par le groupe.', 'Regarde la fin de la conversation.']
+];
+
+const TOTAL_Q = questions.length;
+
+const acts = [
+  ['🎬','aller au cinéma'],
+  ['🎳','faire du bowling'],
+  ['🥞','manger des crêpes'],
+  ['🚲','faire du vélo'],
+  ['🛍️','faire du shopping'],
+  ['🎨','visiter un musée']
+];
+
+const goals = [
+  'Proposer une activité',
+  'Réagir à une proposition',
+  'Justifier une préférence',
+  'Négocier l’heure ou le lieu',
+  'Confirmer le rendez-vous'
+];
+
+const skills = [
+  'Je sais proposer une activité.',
+  'Je sais accepter ou refuser une invitation.',
+  'Je sais expliquer mes préférences.',
+  'Je sais négocier un rendez-vous.',
+  'Je sais participer à une conversation écrite.'
+];
+
+function setStatus(text, tone = '') {
+  $('status').textContent = text;
+  const dot = $('statusDot');
+  dot.className = 'dot' + (tone ? ' ' + tone : '');
+}
+
+function copyTextFallback(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch {}
+  document.body.removeChild(ta);
+  return ok;
+}
+
+function makeShortCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let out = '';
+  const arr = new Uint8Array(6);
+  if (globalThis.crypto?.getRandomValues) {
+    crypto.getRandomValues(arr);
+  } else {
+    for (let i = 0; i < 6; i++) arr[i] = Math.floor(Math.random() * 256);
+  }
+  for (let i = 0; i < 6; i++) out += chars[arr[i] % chars.length];
+  return out;
+}
+
+// Pré-remplir le code si présent dans l'URL (#A7K9P2)
+const hashCode = location.hash.replace('#', '').trim().toUpperCase();
+if (/^[A-Z0-9]{6}$/.test(hashCode)) {
+  $('room').value = hashCode;
+}
+
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state));
+    $('saveStatus').textContent = '✓ Travail individuel sauvegardé sur cet appareil.';
+  } catch {
+    $('saveStatus').textContent = 'Sauvegarde locale indisponible : exporte ton travail.';
+  }
+}
+
+function progress() {
+  let n = Number(state.solved.length === TOTAL_Q) + Number(state.prep) + Number(state.finished);
+  let pct = Math.round(n / 3 * 100);
+  $('bar').style.width = pct + '%';
+  $('progressText').textContent = 'Ton parcours · ' + pct + ' %';
+  document.querySelector('.track').setAttribute('aria-valuenow', pct);
+  document.querySelectorAll('[data-tab]').forEach((b, i) => {
+    b.disabled = (i === 1 && state.solved.length < TOTAL_Q) || (i === 2 && !state.prep);
+    b.className = (i === page ? 'active' : 'secondary');
+    b.setAttribute('aria-current', i === page ? 'step' : 'false');
+    const done = (i === 0 && state.solved.length === TOTAL_Q) || (i === 1 && state.prep) || (i === 2 && state.finished);
+    b.textContent = ['01 · Comprendre','02 · S’entraîner','03 · Collaborer'][i] + (b.disabled ? ' 🔒' : (done ? ' ✓' : ''));
+  });
+  $('next1').disabled = state.solved.length !== TOTAL_Q;
+  save();
+}
+
+function tab(i) {
+  if ((i === 1 && state.solved.length !== TOTAL_Q) || (i === 2 && !state.prep)) return;
+  page = i;
+  document.querySelectorAll('[data-page]').forEach((el, j) => el.hidden = j !== i);
+  progress();
+}
+
+document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => tab(+b.dataset.tab));
+
+questions.forEach(([q, opts, right, explain, hint], i) => {
+  let wrap = document.createElement('div'), h = document.createElement('h3'), f = document.createElement('p'), d = document.createElement('details'), sum = document.createElement('summary');
+  h.textContent = `${i + 1}/${TOTAL_Q} · ${q}`;
+  f.className = 'feedback';
+  f.setAttribute('role', 'status');
+  sum.textContent = 'Besoin d’un indice ?';
+  d.append(sum, document.createTextNode(hint));
+  wrap.append(h);
+  let buttons = opts.map((o, j) => {
+    let b = document.createElement('button');
+    b.className = 'option';
+    b.textContent = o;
+    b.onclick = () => {
+      if (state.solved.includes(i)) return;
+      b.classList.add(j === right ? 'good' : 'bad');
+      f.textContent = j === right ? '✓ Bravo ! ' + explain : 'Essaie encore. ' + hint;
+      if (j === right) {
+        state.solved.push(i);
+        buttons.forEach(x => x.disabled = true);
+        progress();
+      }
+    };
+    wrap.append(b);
+    return b;
+  });
+  if (state.solved.includes(i)) {
+    buttons[right].classList.add('good');
+    buttons.forEach(b => b.disabled = true);
+    f.textContent = '✓ ' + explain;
+  }
+  wrap.append(f, d);
+  $('quiz').append(wrap);
+});
+
+$('next1').onclick = () => tab(1);
+
+function model() {
+  let a = acts[state.selected][1], e = +$('expression').selectedIndex;
+  if (e < 0 || e > 4) e = 0;
+  state.expression = e;
+  const needsElision = /^[aeiouhâàéèêëîïôûùü]/i.test(a);
+  const prep = needsElision ? 'd’' : 'de ';
+  const templates = [
+    () => `Ça vous dit ${prep}${a} ce dimanche ?`,
+    () => `Ça vous chauffe ${prep}${a} ce dimanche ?`,
+    () => `On pourrait ${a} dimanche !`,
+    () => `Et si on allait ${a} dimanche ?`.replace('allait aller', 'allait'),
+    () => `Je propose ${prep}${a} dimanche !`
+  ];
+  $('model').textContent = templates[e]();
+  document.querySelectorAll('#tiles button').forEach((b, i) => {
+    b.classList.toggle('selected', i === state.selected);
+    b.setAttribute('aria-pressed', i === state.selected);
+  });
+  save();
+}
+
+acts.forEach(([e, t], i) => {
+  let b = document.createElement('button'), s = document.createElement('span');
+  s.className = 'emoji';
+  s.textContent = e;
+  b.append(s, document.createTextNode(t));
+  b.onclick = () => { state.selected = i; model(); };
+  $('tiles').append(b);
+});
+
+$('expression').selectedIndex = state.expression;
+$('expression').onchange = model;
+
+document.querySelectorAll('[data-key]').forEach(t => {
+  t.value = state.fields[t.dataset.key] || '';
+  t.oninput = () => { state.fields[t.dataset.key] = t.value; save(); };
+});
+
+$('next2').onclick = () => {
+  const valid = ['proposal', 'refusal', 'alternative'].every(k => {
+    const words = (state.fields[k] || '')
+      .toLowerCase()
+      .replace(/[’']/g, ' ')
+      .replace(/[^a-zàâäçéèêëîïôöùûüÿœæ0-9\s-]/gi, '')
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean);
+    const unique = new Set(words);
+    return words.length >= 4 && unique.size >= 4;
+  });
+  if (!valid) {
+    $('prepFeedback').textContent = 'Écris une vraie phrase complète (au moins 4 mots différents) dans chaque case.';
+    return;
+  }
+  state.prep = true;
+  $('prepFeedback').textContent = '✓ Préparation terminée. Les phrases seront évaluées par la professeure.';
+  tab(2);
+};
+
+goals.forEach((g, i) => {
+  let l = document.createElement('label'), c = document.createElement('input');
+  l.className = 'check';
+  c.type = 'checkbox';
+  c.checked = state.goals.includes(i);
+  c.onchange = () => {
+    state.goals = state.goals.filter(x => x !== i);
+    if (c.checked) state.goals.push(i);
+    save();
+    updateFinish();
+  };
+  l.append(c, document.createTextNode(g));
+  $('goals').append(l);
+});
+
+skills.forEach((s, i) => {
+  let l = document.createElement('label'), sel = document.createElement('select');
+  l.textContent = s;
+  ['', 'À revoir', 'Presque acquis', 'Acquis'].forEach((v, j) => {
+    let o = document.createElement('option');
+    o.value = v;
+    o.textContent = j ? v : 'Choisis ton bilan';
+    sel.append(o);
+  });
+  sel.value = state.bilan[i] || '';
+  sel.onchange = () => { state.bilan[i] = sel.value; save(); updateFinish(); };
+  l.append(sel);
+  $('bilan').append(l);
+});
+
+function connected(v) {
+  ready = v;
+  $('send').disabled = !v;
+  $('publish').disabled = !v;
+  updateFinish();
+}
+
+function broadcast() {
+  for (const c of links.values()) if (c.open) c.send({type:'state', group});
+}
+
+function render() {
+  const box = $('messages');
+  box.replaceChildren();
+  for (const m of group.messages) {
+    const b = document.createElement('div'), n = document.createElement('span');
+    b.className = 'bubble' + (m.uid === uid ? ' mine' : '');
+    n.className = 'person';
+    n.textContent = m.alias;
+    b.append(n, document.createTextNode(m.text));
+    box.append(b);
+  }
+  box.scrollTop = box.scrollHeight;
+
+  const memBox = $('members');
+  memBox.replaceChildren();
+  const names = Object.values(group.people);
+  if (names.length) {
+    const label = document.createElement('span');
+    label.className = 'small';
+    label.style.fontWeight = '700';
+    label.textContent = `Participants (${names.length}/7) : `;
+    memBox.append(label);
+    for (const name of names) {
+      const chip = document.createElement('span');
+      chip.className = 'member-chip';
+      chip.textContent = name;
+      memBox.append(chip);
+    }
+  }
+
+  $('count').textContent = group.messages.filter(m => m.uid === uid).length + ' message(s)';
+  const p = group.program;
+  $('shared').textContent = p ? 'Programme partagé : ' + p.activity + ' · ' + p.hour + ' · ' + p.place + (p.extra ? ' · ' + p.extra : '') : 'Aucun programme partagé.';
+  $('confirmations').textContent = 'Confirmations : ' + group.confirmed.length + ' / ' + names.length + (mode === 'demo' ? ' (démo solo)' : '');
+  
+  const currentProgJson = JSON.stringify(p);
+  if (currentProgJson !== lastProgramJson) {
+    lastProgramJson = currentProgJson;
+    draftDirty = false;
+    if (p) {
+      for (const k of ['activity', 'hour', 'place', 'extra']) $(k).value = p[k] || '';
+    }
+  } else if (p && !draftDirty) {
+    for (const k of ['activity', 'hour', 'place', 'extra']) $(k).value = p[k] || '';
+  }
+  updateFinish();
+}
+
+function updateFinish() {
+  const total = Object.keys(group.people).length;
+  const all = !!group.program && total > 0 && group.confirmed.length === total && (mode === 'demo' || total >= 2);
+  $('confirm').disabled = !ready || !group.program || group.confirmed.includes(uid) || draftDirty;
+  $('finish').disabled = !ready || !all || state.goals.length !== 5 || group.messages.filter(m => m.uid === uid).length < 4 || !skills.every((_, i) => state.bilan[i]);
+  $('finalFeedback').textContent = state.finished
+    ? '✓ Mission accomplie' + (mode === 'demo' ? ' (démonstration)' : '') + ' ! Pense à exporter en PDF.'
+    : 'Pour terminer : 4 messages minimum, 5 objectifs cochés, bilan complet et programme confirmé par tout le groupe.';
+}
+
+function mutate(who, d) {
+  if (!group.people[who] || !d || typeof d !== 'object') return;
+  if (d.type === 'msg' && typeof d.text === 'string' && d.text.trim() && group.messages.length < 500) {
+    group.messages.push({uid: who, alias: group.people[who], text: d.text.trim().slice(0, 600)});
+  } else if (d.type === 'program' && d.program && ['activity','hour','place','extra'].every(k => typeof d.program[k] === 'string') && d.program.activity.trim() && d.program.place.trim() && /^([01]\d|2[0-3]):[0-5]\d$/.test(d.program.hour)) {
+    group.program = Object.fromEntries(['activity','hour','place','extra'].map(k => [k, d.program[k].slice(0, 160)]));
+    group.confirmed = [];
+    state.finished = false;
+  } else if (d.type === 'confirm' && group.program && !group.confirmed.includes(who) && d.version === JSON.stringify(group.program)) {
+    group.confirmed.push(who);
+  }
+  render();
+  broadcast();
+}
+
+function send(d) {
+  if (!ready) return;
+  if (host || mode === 'demo') mutate(uid, d);
+  else {
+    const c = [...links.values()][0];
+    if (c?.open) c.send(d);
+  }
+}
+
+window.addEventListener('beforeunload', e => {
+  if (host && ready && Object.keys(group.people).length > 1) {
+    e.preventDefault();
+    e.returnValue = '';
+  }
+});
+
+function start(m) {
+  if (mode) return;
+  alias = $('alias').value.trim();
+  if (!alias) { setStatus('Choisis un pseudonyme avant de commencer.', 'warn'); return; }
+  if (m !== 'demo' && !window.Peer) {
+    setStatus('Connexion indisponible (PeerJS non chargé). Essaie le mode démo.', 'warn');
+    return;
+  }
+  const inputRoom = $('room').value.trim().toUpperCase();
+  if (m === 'join' && !/^[A-Z0-9]{6}$/.test(inputRoom)) {
+    setStatus('Code invalide : 6 caractères attendus (ex. A7K9P2).', 'warn');
+    return;
+  }
+
+  mode = m;
+  host = m === 'create';
+  $('joinbox').hidden = true;
+
+  if (m === 'demo') {
+    group.people[uid] = alias;
+    connected(true);
+    setStatus('Mode démo local : aucun autre ordinateur connecté.', 'online');
+    render();
+    return;
+  }
+
+  code = host ? makeShortCode() : inputRoom;
+  setStatus('Connexion au serveur en cours…', 'warn');
+  peer = host ? new Peer('rdv-v4-' + code) : new Peer();
+
+  peer.on('error', e => {
+    if (e.type === 'unavailable-id' && host) {
+      peer.destroy();
+      mode = '';
+      start('create');
+      return;
+    }
+    setStatus('Erreur de connexion (' + e.type + '). Vérifie le code ou exporte ton travail.', 'warn');
+    connected(false);
+  });
+
+  peer.on('disconnected', () => {
+    setStatus('Signalisation interrompue ; les connexions actives restent ouvertes.', 'warn');
+  });
+
+  peer.on('open', id => {
+    uid = id;
+    if (host) {
+      group.people[uid] = alias;
+      $('codeout').textContent = code;
+      $('codeBox').hidden = false;
+      try { history.replaceState(null, '', '#' + code); } catch {}
+      setStatus('Groupe ouvert (max. 7 élèves). Garde cette page ouverte !', 'online');
+      connected(true);
+      render();
+    } else {
+      let c = peer.connect('rdv-v4-' + code, {reliable: true});
+      links.set(c.peer, c);
+      c.on('open', () => c.send({type: 'hello', alias}));
+      c.on('data', d => {
+        if (d?.type === 'state' && d.group?.people && Array.isArray(d.group.messages)) {
+          let before = JSON.stringify(group.program);
+          group = d.group;
+          if (before !== JSON.stringify(group.program)) {
+            state.finished = false;
+            draftDirty = false;
+            progress();
+          }
+          connected(!!group.people[uid]);
+          setStatus('Connecté au groupe ' + code + '.', 'online');
+          render();
+        } else if (d?.type === 'full') {
+          setStatus('Ce groupe est complet (7 élèves maximum).', 'warn');
+          connected(false);
+        }
+      });
+      c.on('close', () => {
+        setStatus('Connexion perdue avec l’hôte. Exporte ton travail avant de quitter.', 'warn');
+        connected(false);
+      });
+      c.on('error', () => {
+        setStatus('Erreur réseau avec le groupe.', 'warn');
+        connected(false);
+      });
+    }
+  });
+
+  peer.on('connection', c => {
+    if (!host) { c.close(); return; }
+    c.on('open', () => {
+      if (links.size >= MAX_GUESTS) {
+        c.send({type: 'full'});
+        setTimeout(() => c.close(), 300);
+        return;
+      }
+      links.set(c.peer, c);
+    });
+    c.on('data', d => {
+      if (!links.has(c.peer)) return;
+      if (d?.type === 'hello' && typeof d.alias === 'string' && d.alias.trim() && !group.people[c.peer]) {
+        group.people[c.peer] = d.alias.trim().slice(0, 24);
+        group.confirmed = [];
+        state.finished = false;
+        render();
+        broadcast();
+        progress();
+      } else {
+        mutate(c.peer, d);
+      }
+    });
+    c.on('close', () => {
+      links.delete(c.peer);
+      delete group.people[c.peer];
+      group.confirmed = [];
+      state.finished = false;
+      render();
+      broadcast();
+      progress();
+    });
+    c.on('error', () => setStatus('Une connexion élève a rencontré un problème.', 'warn'));
+  });
+}
+
+$('create').onclick = () => start('create');
+$('join').onclick = () => start('join');
+$('demo').onclick = () => start('demo');
+
+$('copycode').onclick = () => {
+  if (copyTextFallback(code)) {
+    setStatus('Code ' + code + ' copié !', 'online');
+  } else {
+    setStatus('Copie manuellement le code affiché : ' + code, 'warn');
+  }
+};
+
+$('copylink').onclick = () => {
+  const url = location.href.split('#')[0] + '#' + code;
+  if (copyTextFallback(url)) {
+    setStatus('Lien direct copié ! Partage-le à ton groupe.', 'online');
+  } else {
+    setStatus('Partage cette adresse : ' + url, 'warn');
+  }
+};
+
+$('sendform').onsubmit = e => {
+  e.preventDefault();
+  let t = $('message').value.trim();
+  if (ready && t) {
+    send({type: 'msg', text: t});
+    $('message').value = '';
+  }
+};
+
+for (const k of ['activity', 'hour', 'place', 'extra']) {
+  $(k).oninput = () => { draftDirty = true; updateFinish(); };
+}
+
+$('publish').onclick = () => {
+  let p = Object.fromEntries(['activity', 'hour', 'place', 'extra'].map(k => [k, $(k).value.trim()]));
+  if (!p.activity || !p.hour || !p.place) {
+    $('finalFeedback').textContent = 'Complète l’activité, l’heure et le lieu avant de partager.';
+    return;
+  }
+  draftDirty = false;
+  send({type: 'program', program: p});
+};
+
+$('confirm').onclick = () => send({type: 'confirm', version: JSON.stringify(group.program)});
+
+$('finish').onclick = () => {
+  state.finished = true;
+  progress();
+  updateFinish();
+};
+
+$('lex').onclick = () => $('dictionary').showModal();
+$('closelex').onclick = () => $('dictionary').close();
+
+$('full').onclick = async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch {
+    $('saveStatus').textContent = 'Plein écran indisponible dans ce navigateur.';
+  }
+};
+
+$('save').onclick = save;
+
+function askConfirm(title, text, onConfirm) {
+  $('confirmModalTitle').textContent = title;
+  $('confirmModalText').textContent = text;
+  const dlg = $('confirmModal');
+  $('confirmModalCancel').onclick = () => dlg.close();
+  $('confirmModalOk').onclick = () => {
+    dlg.close();
+    onConfirm();
+  };
+  dlg.showModal();
+}
+
+$('reset').onclick = () => {
+  askConfirm(
+    'Recommencer l’atelier ?',
+    'Toutes tes réponses locales seront effacées et tu quitteras le groupe actuel.',
+    () => {
+      try { localStorage.removeItem(KEY); } catch {}
+      try { history.replaceState(null, '', location.pathname); } catch {}
+      location.reload();
+    }
+  );
+};
+
+$('print').onclick = () => {
+  let p = group.program;
+  $('printout').textContent = [
+    '====================================================',
+    'RENDEZ-VOUS CE DIMANCHE ! · ATELIER FLE A2',
+    '====================================================',
+    'Élève : ' + (alias || '—') + '  |  Mode : ' + (mode || 'individuel') + (code ? ' (Groupe ' + code + ')' : ''),
+    'Participants (' + Object.keys(group.people).length + ') : ' + (Object.values(group.people).join(', ') || '—'),
+    '----------------------------------------------------',
+    'MISSION 01 · COMPRÉHENSION : ' + state.solved.length + '/' + TOTAL_Q + ' réponses correctes',
+    '----------------------------------------------------',
+    'MISSION 02 · PRÉPARATION INDIVIDUELLE',
+    ...['proposal', 'refusal', 'alternative'].map((k, i) => ['1. Proposition', '2. Refus poli', '3. Alternative'][i] + ' : ' + (state.fields[k] || '—')),
+    '----------------------------------------------------',
+    'MISSION 03 · CONVERSATION DU GROUPE',
+    ...(group.messages.length ? group.messages.map(m => m.alias + (m.uid === uid ? ' (moi)' : '') + ' : ' + m.text) : ['Aucun message enregistré.']),
+    '----------------------------------------------------',
+    'PROGRAMME FINAL CONFIRMÉ',
+    p ? `Activité : ${p.activity}\nHeure : ${p.hour}\nLieu : ${p.place}${p.extra ? '\nActivité supplémentaire : ' + p.extra : ''}` : 'Aucun programme partagé.',
+    'Confirmations : ' + group.confirmed.length + '/' + Object.keys(group.people).length,
+    '----------------------------------------------------',
+    'OBJECTIFS & AUTO-ÉVALUATION',
+    'Objectifs atteints (' + state.goals.length + '/5) : ' + (goals.filter((_, i) => state.goals.includes(i)).join(' ; ') || '—'),
+    ...skills.map((s, i) => '• ' + s + ' → ' + (state.bilan[i] || 'Non évalué'))
+  ].join('\n\n');
+  window.print();
+};
+
+model();
+tab(0);
+render();
+</script>
+</body>
+</html>
